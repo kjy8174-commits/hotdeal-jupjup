@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>핫딜줍줍｜지난 핫딜 모아보기</title>
+<meta name="description" content="배송비 포함 최종가로만 골라요. 하루 4~5개, 애매한 딜은 패스.">
+<style>
+:root{--bg:#141414;--card:#1f1f1f;--line:#333;--y:#ffc400;--o:#ff5c00;--t:#f5f5f5;--m:#a8a8a8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font-family:-apple-system,'Malgun Gothic',sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:26px;margin:8px 0 4px}.sub{color:var(--m);margin:0 0 16px;font-size:14px;line-height:1.5}
+.join{display:flex;gap:8px;margin-bottom:20px}.join a{flex:1;text-align:center;padding:13px 0;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px}
+.kakao{background:var(--y);color:#111}.tg{background:#229ed9;color:#fff}
+h2{font-size:17px;margin:24px 0 10px}
+.deal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.deal .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.grade{font-size:12px;font-weight:700;color:var(--y)}
+.status{font-size:12px;color:var(--m)}.status.sold{color:var(--o);font-weight:700}
+.name{font-size:15px;font-weight:600;margin:6px 0 2px;line-height:1.4}
+.price{font-size:20px;font-weight:800;color:var(--y)}
+.compare{font-size:13px;color:var(--m)}
+.note{font-size:13px;color:var(--m);margin-top:4px;line-height:1.5}
+.buy{display:block;text-align:center;background:var(--o);color:#fff;font-weight:700;padding:11px 0;border-radius:10px;text-decoration:none;margin-top:10px}
+.buy.off{background:#333;color:#888;pointer-events:none}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.calc label{display:block;font-size:13px;color:var(--m);margin:10px 0 4px}
+.calc input{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#111;color:var(--t);font-size:16px}
+.calc .out{margin-top:12px;font-size:15px;line-height:1.7}
+.foot{color:var(--m);font-size:12px;line-height:1.6;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🧺 핫딜줍줍</h1>
+<p class="sub">할인율이 아니라 <b>배송비 포함 최종가</b>로만 골라요.<br>하루 4~5개 · 애매한 딜은 패스 · 09:00 / 12:30 / 20:30</p>
+<div class="join">
+<a class="kakao" href="https://open.kakao.com/o/goCDas2i">핫딜방 입장</a>
+<a class="tg" href="https://t.me/hotdealjupjupkr">텔레그램 채널</a>
+</div>
+
+<h2>🔥 오늘의 딜</h2>
+<div id="deals"></div>
+
+<h2>💸 리셀 마진 계산기</h2>
+<div class="calc">
+<label>구매 최종가 (원)</label><input id="buy" type="number" inputmode="numeric" placeholder="예: 79200">
+<label>미개봉 거래완료 시세 (원)</label><input id="sell" type="number" inputmode="numeric" placeholder="예: 200000">
+<label>배송비·수수료 (원)</label><input id="fee" type="number" inputmode="numeric" value="4000">
+<div class="out" id="out">숫자를 넣으면 예상 마진을 계산해요.</div>
+</div>
+
+<p class="foot">✱ 이 페이지의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
+가격은 확인 시각 기준이며 품절·가격 인상이 있을 수 있어요. 리셀급은 미개봉 거래완료 시세(중앙값, 3건 이상)보다 20% 또는 1만원 이상 저렴할 때만 표시하고, 수익을 보장하지 않아요.</p>
+</div>
+
+<script>
+// 매일 이 배열만 갱신하면 페이지 전체가 바뀐다 (GitHub Pages 자동 반영용)
+const DEALS = [
+ {grade:"🔥🔥 핫딜 · 와우회원가", status:"판매중", name:"닌자 프로페셔널 블렌더 2.0 BR201KR", price:119900, compare:"타몰 최저 169,900원보다 29% 저렴 · 일반가 189,900원", note:"무료배송 · 상품평 1,718 · 12/24 확인", url:"https://link.coupang.com/a/jJk1ABnFa8"},
+ {grade:"🔥🔥 핫딜 · 와우회원가", status:"판매중", name:"신일 세라믹히터 SEH-GD200CR", price:39890, compare:"타몰 최저 53,890원보다 26% 저렴 · 일반가 53,890원", note:"무료배송 · 상품평 1,036 · 12/24 확인", url:"https://link.coupang.com/a/jJk2WVlD3I"},
+ {grade:"🔥🔥 핫딜 · 와우회원가", status:"판매중", name:"브리츠 BT10ANC ANC 노이즈캔슬링 헤드폰 블랙", price:27900, compare:"타몰 최저 39,800원보다 30% 저렴 · 일반가 37,900원", note:"무료배송 · 상품평 217 · 12/24 확인", url:"https://link.coupang.com/a/jJk4tTGuzY"},
+ {grade:"🔥🔥🔥 줍줍급", status:"판매중", name:"도브 바디워시 벚꽃 블러썸 1kg 2개", price:16600, compare:"타몰 최저 25,600원보다 35% 저렴 · 개당 8,300원", note:"무료배송 · 상품평 5,282 · 12/24 09:22 확인", url:"https://link.coupang.com/a/jHGp7oaRiK"},
+ {grade:"🔥🔥🔥 줍줍급", status:"판매중", name:"코멧 홈 누빔 매트리스 패드 슈퍼싱글 차콜그레이", price:10520, compare:"타몰 최저 배송포함 18,800원보다 44% 저렴", note:"로켓배송 · 상품평 31,941 · 12/24 09:22 확인", url:"https://link.coupang.com/a/jHGsNBJvI4"},
+ {grade:"🧺 쟁여템", status:"판매중", name:"홈플래닛 초음파 가습기 4L RD210 화이트&그레이", price:23690, compare:"타몰 최저 26,600원", note:"무료배송 · 상품평 52,302 · 12/22 12:30 확인", url:"https://link.coupang.com/a/jFlJLG5omi"},
+ {grade:"🔥🔥🔥 줍줍급 · 와우회원가", status:"판매중", name:"베베앙 120 유아물티슈 캡형 50g 120매 10개", price:9600, compare:"롯데ON 16,300원보다 41% 저렴 · 매당 8원", note:"무료배송 · 상품평 39,894 · 12/22 12:30 확인", url:"https://link.coupang.com/a/jF2XSNOUn0"},
+ {grade:"🔥🔥🔥 줍줍급 · 와우회원가", status:"딜 종료", name:"쿠쿠 W8300 공기청정기 96.8㎡ AC-28W20FWS", price:276000, compare:"159,980원 딜 종료 · 276,000원으로 복귀", note:"상품평 2,303 · 3개 남음 · 12/22 12:30 확인", url:"https://link.coupang.com/a/jF2Zhp1Yey"},
+ {grade:"🔥🔥🔥 줍줍급 · 와우회원가", status:"판매중", name:"티피링크 Tapo C530WS 500만화소 회전형 홈카메라 실외용", price:79200, compare:"G마켓 121,440원보다 35% 저렴 · 일반가 99,000원", note:"무료배송 · 상품평 843 · 12/22 12:30 확인", url:"https://link.coupang.com/a/jF20IjQPbW"},
+ {grade:"🔥🔥🔥 줍줍급 · 와우회원가", status:"판매중", name:"코카콜라 오리지널 무라벨 370ml 24개", price:16990, compare:"타 플랫폼 24,300원보다 30% 저렴 · 캔당 708원", note:"무료배송 · 상품평 46,923 · 12/22 12:30 확인", url:"https://link.coupang.com/a/jF21Y8tfGe"}
+];
+const won = n => n.toLocaleString("ko-KR") + "원";
+document.getElementById("deals").innerHTML = DEALS.map(d => `
+<article class="deal">
+  <div class="top"><span class="grade">${d.grade}</span><span class="status${(d.status==="품절"||d.status==="딜 종료")?" sold":""}">${d.status}</span></div>
+  <div class="name">${d.name}</div>
+  <div><span class="price">${won(d.price)}</span> <span class="compare">${d.compare}</span></div>
+  <div class="note">${d.note}</div>
+  <a class="buy${d.status==="판매중"?"":" off"}" href="${d.url}" rel="nofollow sponsored">${d.status==="판매중"?"바로가기":d.status}</a>
+</article>`).join("");
+const calc = () => {
+  const b=+document.getElementById("buy").value, s=+document.getElementById("sell").value, f=+document.getElementById("fee").value||0;
+  const out=document.getElementById("out");
+  if(!b||!s){out.textContent="숫자를 넣으면 예상 마진을 계산해요.";return;}
+  const margin=s-b-f, rate=(margin/b*100).toFixed(1);
+  const pass = b <= s*0.8 || (s-b) >= 10000;
+  out.innerHTML=`예상 마진 <b>${won(margin)}</b> (${rate}%)<br>리셀급 기준(시세 대비 20% 또는 1만원 저렴): <b>${pass?"충족":"미충족"}</b>`;
+};
+["buy","sell","fee"].forEach(id=>document.getElementById(id).addEventListener("input",calc));
+</script>
+</body>
+</html>
